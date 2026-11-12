@@ -1,0 +1,9 @@
+pytest
+requests
+allure-pytest
+pydantic
+faker
+pytest-xdist
+ruff
+python-dotenv
+responses
