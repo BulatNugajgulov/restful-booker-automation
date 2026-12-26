@@ -20,5 +20,5 @@ def test_full_booking_lifecycle(booking_client, token, booking_data):
     is_deleted = booking_client.delete_booking(booking_id, token)
     assert is_deleted is True
 
-    raw_response = booking_client._request(method="GET", endpoint=f"/booking/{booking_id}")
+    raw_response = booking_client.get_booking_response(booking_id=booking_id)
     assert raw_response.status_code == 404
