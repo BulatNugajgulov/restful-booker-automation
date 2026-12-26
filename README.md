@@ -31,3 +31,27 @@ A professional API testing framework built from scratch, demonstrating modern te
 ├── pytest.ini          # Pytest config and markers
 ├── requirements.txt    # Dependencies
 └── README.md
+```
+
+## ⚙️ Configuration (обязательно)
+
+Перед запуском тестов необходимо задать переменные окружения — **в коде учётных данных нет**:
+
+| Переменная | Описание | Где взять значение |
+|---|---|---|
+| `BASE_URL` | Адрес API | `https://restful-booker.herokuapp.com` |
+| `USERNAME` | Пользователь для авторизации | Официальные креды демо-стенда RESTful Booker (см. репозиторий mark-russell/restful-booker) |
+| `PASSWORD` | Пароль для авторизации | Там же |
+
+**Локально:** скопируйте шаблон и заполните значения:
+```bash
+cp .env.example .env
+```
+
+**В GitHub Actions:** добавьте три Secrets в
+`Settings -> Secrets and variables -> Actions`: `BASE_URL`, `USERNAME`, `PASSWORD`.
+CI падает с понятной ошибкой на отдельном шаге проверки, если какой-то из них не задан,
+а не с запутанным `Bad credentials` внутри теста.
+
+> Примечание: публичные креды `admin / password123` для этого стенда **не работают** —
+> сервер отвечает `403 Bad credentials`, поэтому подставляйте действительные учётные данные.

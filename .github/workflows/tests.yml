@@ -27,6 +27,22 @@ jobs:
     - name: Lint with Ruff
       run: ruff check .
 
+    - name: Check required secrets are configured
+      env:
+        USERNAME: ${{ secrets.USERNAME }}
+        PASSWORD: ${{ secrets.PASSWORD }}
+        BASE_URL: ${{ secrets.BASE_URL }}
+      run: |
+        missing=""
+        [ -z "$BASE_URL" ] && missing="$missing BASE_URL"
+        [ -z "$USERNAME" ] && missing="$missing USERNAME"
+        [ -z "$PASSWORD" ] && missing="$missing PASSWORD"
+        if [ -n "$missing" ]; then
+          echo "::error::Не заданы Secrets (Settings -> Secrets and variables -> Actions):$missing"
+          exit 1
+        fi
+        echo "Все необходимые Secrets заданы."
+
     - name: Run tests
       env:
         BASE_URL: ${{ secrets.BASE_URL }}

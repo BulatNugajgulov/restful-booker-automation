@@ -8,16 +8,27 @@ load_dotenv()
 class Config:
     BASE_URL = os.getenv("BASE_URL")
 
-    # Секреты берутся только из переменных окружения (.env),
-    # значения по умолчанию не содержат реальных учётных данных.
-    USERNAME = os.getenv("USERNAME", "admin")
-    PASSWORD = os.getenv("PASSWORD", "password123")
+    # Секреты берутся только из переменных окружения (.env / GitHub Secrets),
+    # значений по умолчанию нет — захардкоженные креды недопустимы.
+    USERNAME = os.getenv("USERNAME")
+    PASSWORD = os.getenv("PASSWORD")
 
     @classmethod
     def validate(cls) -> None:
         """Fail fast: падение с понятной ошибкой, если конфигурация неполная."""
-        if not cls.BASE_URL:
+        missing = [
+            name
+            for name, value in (
+                ("BASE_URL", cls.BASE_URL),
+                ("USERNAME", cls.USERNAME),
+                ("PASSWORD", cls.PASSWORD),
+            )
+            if not value
+        ]
+        if missing:
             raise RuntimeError(
-                "Переменная окружения BASE_URL не задана. "
-                "Создайте файл .env на основе .env.example и укажите BASE_URL."
+                f"Не заданы переменные окружения: {', '.join(missing)}. "
+                "Локально создайте файл .env на основе .env.example; "
+                "в CI добавьте соответствующие Secrets (Settings -> Secrets and "
+                "variables -> Actions)."
             )

@@ -3,4 +3,6 @@ venv/
 __pycache__/
 .pytest_cache/
 allure-results/
-.env
+.envallure-report/
+allure.tgz
+allure-*/
