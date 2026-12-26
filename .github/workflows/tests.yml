@@ -30,5 +30,24 @@ jobs:
     - name: Run tests
       env:
         BASE_URL: ${{ secrets.BASE_URL }}
+        USERNAME: ${{ secrets.USERNAME }}
+        PASSWORD: ${{ secrets.PASSWORD }}
       run: |
-        python -m pytest -v -n auto
+        python -m pytest -v -n auto --alluredir=allure-results
+
+    - name: Download Allure Commandline
+      if: always()
+      run: |
+        curl -sL -o allure.tgz https://github.com/allure-framework/allure2/releases/download/2.29.0/allure-2.29.0.tgz
+        tar -zxvf allure.tgz > /dev/null
+
+    - name: Generate Allure Report
+      if: always()
+      run: ./allure-2.29.0/bin/allure generate allure-results -o allure-report --clean
+
+    - name: Upload Allure Report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: allure-report
+        path: allure-report

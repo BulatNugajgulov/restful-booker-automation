@@ -28,6 +28,6 @@ def test_create_booking_boundary(booking_client, payload_modifier, expected_stat
     payload = BASE_PAYLOAD.copy()
     payload.update(payload_modifier)
 
-    response = booking_client._request(method="POST", endpoint="/booking", json=payload)
+    response = booking_client.create_booking_response(payload=payload)
 
     assert response.status_code in expected_status

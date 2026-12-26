@@ -7,17 +7,23 @@ from config import Config
 
 fake = Faker()
 
+Config.validate()
+
+
 @pytest.fixture(scope="session")
 def auth_client():
     return AuthClient(base_url=Config.BASE_URL)
+
 
 @pytest.fixture(scope="session")
 def token(auth_client):
     return auth_client.get_token()
 
+
 @pytest.fixture(scope="session")
 def booking_client():
     return BookingClient(base_url=Config.BASE_URL)
+
 
 @pytest.fixture(scope="function")
 def booking_data():
